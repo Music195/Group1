@@ -20,8 +20,8 @@ public class MoveChara {
     private static final int COLS = 3;
 
     public boolean useSpriteSheet = true;
-    private static final String SPRITE_SHEET_PATH = "./png/dog.png";
-    private final String pngPathPre = "png/cat";
+    private static final String SPRITE_SHEET_PATH = "./png/santa.png";
+    private final String pngPathPre = "png/santa"; // does nothing if useSpriteSheet == true
     private final String pngPathSuf = ".png";
 
     private int posX;
@@ -137,13 +137,28 @@ public class MoveChara {
     }
 
     // check whether the cat can move on
+    // private boolean isMovable(int dx, int dy) {
+    //     if (mapData.getMap(posX + dx, posY + dy) == MapData.TYPE_WALL) {
+    //         return false;
+    //     } else if (mapData.getMap(posX + dx, posY + dy) == MapData.TYPE_SPACE) {
+    //         return true;
+    //     }
+    //     return false;
+    // }
+    //code added to allow the senta to move on the present squares as well
     private boolean isMovable(int dx, int dy) {
-        if (mapData.getMap(posX + dx, posY + dy) == MapData.TYPE_WALL) {
-            return false;
-        } else if (mapData.getMap(posX + dx, posY + dy) == MapData.TYPE_SPACE) {
-            return true;
-        }
-        return false;
+        int type = mapData.getMap(posX + dx, posY + dy);
+        return type != MapData.TYPE_WALL 
+        && type != MapData.TYPE_CHIMNEY_CLOSED //added code to prevent Santa from moving on the closed chimney
+        && type != -1; // -1 = outside the map
+    }
+
+    // code added to put Santa on a new map and back to the start
+    // used by func2: move to a new map and back to the start
+    public void setMap(MapData mapData, int x, int y) {
+        this.mapData = mapData;
+        posX = x;
+        posY = y;
     }
 
     // move the cat

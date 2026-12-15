@@ -16,6 +16,7 @@ class StageDB {
     @SuppressWarnings("rawtypes")
     static private Class mainClass;
     static private final String mainSoundFileName = "sound/JoyToTheWorld.mp3"; // BGM by OtoLogic
+    static private final String gameOverSoundFileName = "sound/gameover.mp3"; // from the course GameSample
 
     @SuppressWarnings("rawtypes")
     public static void setMainClass(Class mainClass) {
@@ -41,7 +42,11 @@ class StageDB {
     public static MediaPlayer getGameOverSound() {
         if (gameOverSound == null) {
             try {
-                // please write down the code for playing gameover sound
+                Media m = new Media(new File(gameOverSoundFileName).toURI().toString());
+                MediaPlayer mp = new MediaPlayer(m);
+                mp.setRate(1.0);
+                mp.setVolume(0.5);
+                gameOverSound = mp;
             } catch (Exception io) {
                 System.err.print(io.getMessage());
             }
