@@ -16,7 +16,7 @@ class StageDB {
     @SuppressWarnings("rawtypes")
     static private Class mainClass;
     static private final String mainSoundFileName = "sound/JoyToTheWorld.mp3"; // BGM by OtoLogic
-    static private final String gameOverSoundFileName = "sound/gameover.mp3"; // from the course GameSample
+    static private final String gameOverSoundFileName = "sound/gameover.mp3"; // from https://pixabay.com/sound-effects/
 
     @SuppressWarnings("rawtypes")
     public static void setMainClass(Class mainClass) {
