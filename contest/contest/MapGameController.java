@@ -18,9 +18,9 @@ public class MapGameController implements Initializable {
 
     @FXML
     public GridPane mapGrid;
-    
-    //  remove to avoid the controller keeping its own copy of the map images
-    //public ImageView[] mapImageViews;
+
+    // remove to avoid the controller keeping its own copy of the map images
+    // public ImageView[] mapImageViews;
 
     @FXML
     private Label timerLabel;
@@ -36,13 +36,13 @@ public class MapGameController implements Initializable {
         mapData = new MapData(21, 15);
         chara = new MoveChara(1, 1, mapData);
 
-        //  remove to avoid the controller keeping its own copy of the map images
+        // remove to avoid the controller keeping its own copy of the map images
         // mapImageViews = new ImageView[mapData.getHeight() * mapData.getWidth()];
         // for (int y = 0; y < mapData.getHeight(); y ++) {
-        //     for (int x = 0; x < mapData.getWidth(); x ++) {
-        //         int index = y * mapData.getWidth() + x;
-        //         mapImageViews[index] = mapData.getImageView(x, y);
-        //     }
+        // for (int x = 0; x < mapData.getWidth(); x ++) {
+        // int index = y * mapData.getWidth() + x;
+        // mapImageViews[index] = mapData.getImageView(x, y);
+        // }
         // }
         drawMap(chara, mapData);
 
@@ -50,20 +50,20 @@ public class MapGameController implements Initializable {
         startTimer();
     }
 
-    // code edited to draw the map: snow → wall/item → Santa (later = on top)   
-        // Draw the map: snow → wall/item → Santa (later = on top)
+    // code edited to draw the map: snow → wall/item → Santa (later = on top)
+    // Draw the map: snow → wall/item → Santa (later = on top)
     public void drawMap(MoveChara c, MapData m) {
         int cx = c.getPosX();
         int cy = c.getPosY();
         mapGrid.getChildren().clear();
-        for (int y = 0; y < m.getHeight(); y ++) {
-            for (int x = 0; x < m.getWidth(); x ++) {
-                mapGrid.add(m.getFloorImageView(x, y), x, y);       // 1. snow
+        for (int y = 0; y < m.getHeight(); y++) {
+            for (int x = 0; x < m.getWidth(); x++) {
+                mapGrid.add(m.getFloorImageView(x, y), x, y); // 1. snow
                 if (m.getMap(x, y) != MapData.TYPE_SPACE) {
-                    mapGrid.add(m.getImageView(x, y), x, y);        // 2. wall or present
+                    mapGrid.add(m.getImageView(x, y), x, y); // 2. wall or present
                 }
                 if (x == cx && y == cy) {
-                    mapGrid.add(c.getCharaImageView(), x, y);       // 3. Santa
+                    mapGrid.add(c.getCharaImageView(), x, y); // 3. Santa
                 }
             }
         }
@@ -92,7 +92,7 @@ public class MapGameController implements Initializable {
     public void upButtonAction() {
         printAction("UP");
         chara.setCharaDirection(MoveChara.TYPE_UP);
-        if(chara.move(0, -1)) {
+        if (chara.move(0, -1)) {
             SoundEffect.playStep();
             checkItem(); // code added to check if Santa is standing on a present
         } else {
@@ -105,7 +105,7 @@ public class MapGameController implements Initializable {
     public void downButtonAction() {
         printAction("DOWN");
         chara.setCharaDirection(MoveChara.TYPE_DOWN);
-        if(chara.move(0, 1)) {
+        if (chara.move(0, 1)) {
             SoundEffect.playStep();
             checkItem(); // code added to check if Santa is standing on a present
         } else {
@@ -118,7 +118,7 @@ public class MapGameController implements Initializable {
     public void leftButtonAction() {
         printAction("LEFT");
         chara.setCharaDirection(MoveChara.TYPE_LEFT);
-        if(chara.move(-1, 0)) {
+        if (chara.move(-1, 0)) {
             SoundEffect.playStep();
             checkItem(); // code added to check if Santa is standing on a present
         } else {
@@ -131,7 +131,7 @@ public class MapGameController implements Initializable {
     public void rightButtonAction() {
         printAction("RIGHT");
         chara.setCharaDirection(MoveChara.TYPE_RIGHT);
-        if(chara.move(1, 0)) {
+        if (chara.move(1, 0)) {
             SoundEffect.playStep();
             checkItem(); // code added to check if Santa is standing on a present
         } else {
@@ -142,32 +142,35 @@ public class MapGameController implements Initializable {
 
     // @FXML
     // public void func1ButtonAction(ActionEvent event) {
-    //     try {
-    //         System.out.println("func1");
-    //         StageDB.getMainStage().hide();
-    //         StageDB.getMainSound().stop();
-    //         StageDB.getGameOverStage().show();
-    //     } catch (Exception ex) {
-    //         System.out.println(ex.getMessage());
-    //     }
+    // try {
+    // System.out.println("func1");
+    // StageDB.getMainStage().hide();
+    // StageDB.getMainSound().stop();
+    // StageDB.getGameOverStage().show();
+    // } catch (Exception ex) {
+    // System.out.println(ex.getMessage());
+    // }
     // }
 
     @FXML
     public void func1ButtonAction(ActionEvent event) {
-        System.out.println("func1");
+        System.out.println("func1: Gameover");
         gameOver();
     }
 
     @FXML
     public void func2ButtonAction(ActionEvent event) {
         System.out.println("func2: new map");
-        mapData = new MapData(21, 15);
-        chara.setMap(mapData, 1, 1);
-        presentsLeft = MapData.PRESENT_COUNT;
-        drawMap(chara, mapData);
-        score = 0;
-        startTimer();
-        gameFinished = false;
+        setNewMap();
+        /*
+         * mapData = new MapData(21, 15);
+         * chara.setMap(mapData, 1, 1);
+         * presentsLeft = MapData.PRESENT_COUNT;
+         * drawMap(chara, mapData);
+         * score = 0;
+         * startTimer();
+         * gameFinished = false;
+         */
     }
 
     @FXML
@@ -185,33 +188,32 @@ public class MapGameController implements Initializable {
         System.out.println("Action: " + actionString);
     }
 
-    private void startTimer(){
-        if (timer != null){
+    private void startTimer() {
+        if (timer != null) {
             timer.stop();
         }
 
         remainingSeconds = 30;
 
-        if (timerLabel != null){
+        if (timerLabel != null) {
             timerLabel.setText(String.valueOf(remainingSeconds));
         } else {
             System.out.println("timerLabel is null");
         }
 
         timer = new Timeline(
-            new KeyFrame(Duration.seconds(1), e -> {
-                remainingSeconds--;
+                new KeyFrame(Duration.seconds(1), e -> {
+                    remainingSeconds--;
 
-                if (timerLabel != null){
-                    timerLabel.setText(String.valueOf(remainingSeconds));
-                }
+                    if (timerLabel != null) {
+                        timerLabel.setText(String.valueOf(remainingSeconds));
+                    }
 
-                if (remainingSeconds <= 0){
-                    timer.stop();
-                    onTimeUp();
-                }
-            })
-        );
+                    if (remainingSeconds <= 0) {
+                        timer.stop();
+                        onTimeUp();
+                    }
+                }));
         timer.setCycleCount(Timeline.INDEFINITE);
         timer.play();
     }
@@ -234,7 +236,17 @@ public class MapGameController implements Initializable {
             System.out.println(ex.getMessage());
         }
     }
-    
+
+    private void setNewMap() {
+        mapData = new MapData(21, 15);
+        chara.setMap(mapData, 1, 1);
+        presentsLeft = MapData.PRESENT_COUNT;
+        drawMap(chara, mapData);
+        score = 0;
+        startTimer();
+        gameFinished = false;
+    }
+
     // code added to check if Santa is standing on a present and collect it
     // check the square Santa is standing on
     private void checkItem() {
